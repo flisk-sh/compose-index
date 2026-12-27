@@ -12,10 +12,10 @@ jobs:
   deploy:
     uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@main
     with:
-      url: https://compose.flisk.si
+      url: https://flisk.sh
       checks: |
-        / 200 Compose Index
-        /projects.json 200
+        /compose/ 200 Compose Index
+        /compose/projects.json 200
       build: node scripts/page.mjs
       database: false
     secrets:
