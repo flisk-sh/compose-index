@@ -12,6 +12,7 @@ Live at [flisk.sh/stacks](https://flisk.sh/stacks/), updated every day.
 |---|---|
 | `data/index.json` | One project a line: services, images, result, what was left out. Never environment values. |
 | `data/hidden.json` | Projects whose owner asked not to be listed |
+| `data/definitions.json` | Projects with a ready definition in [flisk-service-definitions](https://github.com/flisk-sh/flisk-service-definitions), and where it is |
 | `data/history.json` | One line of totals a day |
 | `data/seen.json` | Every project checked and the answer, so a run repeats no work |
 

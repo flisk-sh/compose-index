@@ -1,5 +1,6 @@
 // The daily run: find repositories, import each Compose file, write data/index.json, data/seen.json and data/history.json.
 import { readFile, writeFile } from 'node:fs/promises';
+import { definitions, lookUp } from '../lib/definitions.mjs';
 import { discover } from '../lib/discover.mjs';
 import { findCompose, inspect } from '../lib/inspect.mjs';
 
@@ -20,6 +21,11 @@ const history = await load('history.json', []);
 const { found, failed } = await discover({ since, pages: Number(process.env.PAGES ?? 2) });
 // A listed repository stays in the run also on a day when no search returned it.
 for (const [repo, r] of old) if (!found.has(repo) && r.pushed.slice(0, 10) >= since) found.set(repo, r);
+// Projects with a ready service definition are in, whatever their stars.
+const defined = await definitions();
+const extra = await lookUp(Object.keys(defined).filter((repo) => !found.has(repo)));
+for (const r of extra.found) if (r.pushed.slice(0, 10) >= since) found.set(r.repo, r);
+failed.push(...extra.failed);
 console.log(`${found.size} repositories found, ${failed.length} searches failed`);
 
 const queue = [...found.values()].sort((a, b) => b.stars - a.stars).slice(0, limit);
@@ -55,6 +61,7 @@ const by = (status) => Object.values(seen).filter((s) => s.status === status).le
 const row = { day: today, importer, found: found.size, seen: Object.keys(seen).length, noRootFile: by('no-root-file'), otherSize: by('size'), unreadable: by('unreadable') + by('include-only'),
   listed: listed.length, full: count('full'), most: count('most'), some: count('some'), none: count('none'), errors: errors.length, failedSearches: failed.length };
 await writeFile(data('index.json'), lines(listed));
+await writeFile(data('definitions.json'), `${JSON.stringify(defined, null, 1)}\n`);
 await writeFile(data('seen.json'), `${JSON.stringify(seen, null, 0).replaceAll('},"', '},\n"')}\n`);
 await writeFile(data('history.json'), lines([...history.filter((h) => h.day !== today), row]));
 console.log(row, errors.slice(0, 20));

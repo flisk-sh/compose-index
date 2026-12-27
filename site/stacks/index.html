@@ -22,18 +22,19 @@
 <label for="grade">Import<select id="grade"><option value="">Any result</option><option value="full">Everything kept</option><option value="most">Some settings left out</option><option value="some">Services missing</option><option value="none">Not imported</option></select></label>
 <label for="lang">Language<select id="lang"><option value="">Any</option>{{LANGOPTIONS}}</select></label>
 <label for="sort">Order<select id="sort"><option value="stars">Most stars</option><option value="pushed">Last updated</option><option value="size">Most services</option></select></label></div>
-<div class="act"><button id="ask" aria-pressed="false">Easy to try</button><span id="n" aria-live="polite">Loading projects…</span></div>
+<div class="act"><button id="ask" aria-pressed="false">Easy to try</button><button id="ready" aria-pressed="false">Ready definition ({{DEFINED}})</button><span id="n" aria-live="polite">Loading projects…</span></div>
 <div id="list"></div><button id="more" hidden>Show 50 more</button>
 </main>
 <div class="two"><section><h2>What they run</h2><p>Projects with at least one service of each kind.</p>{{TOOLS}}</section>
 <section><h2>{{PGOLDPCT}}% of projects that pin PostgreSQL use an unsupported version</h2><p>{{PGOLD}} of the {{PGREPOS}} projects that name a PostgreSQL version use 14 or older (red). PostgreSQL 14 stopped getting fixes in November 2026.</p>{{PG}}</section>
 <section><h2>What the import leaves out</h2><p>The most common gaps, by number of projects. This is the to-do list for flisk import.</p>{{LOSSES}}</section>
 <section class="how" style="margin-top:0;border:0;padding:0"><h2>How it is counted</h2><ul>
-<li>GitHub search by topic and by “docker compose” in the README, 200 stars or more, updated in the last 180 days. It is a sample of known projects, not all of GitHub.</li>
+<li>GitHub search by topic and by “docker compose” in the README, 200 stars or more, updated in the last 180 days, plus the projects in Flisk's service definitions. It is a sample of known projects, not all of GitHub.</li>
 <li>Only a Compose file in the main folder counts. Of {{SEEN}} projects checked, {{NOFILE}} have none there, {{SIZE}} have fewer than 3 or more than 20 services, and {{UNREAD}} could not be read.</li>
 <li>“Every service” means that flisk-import {{IMPORTER}} planned each one. It does not prove that the project starts.</li>
+<li>A <a href="https://github.com/flisk-sh/flisk-service-definitions">ready definition</a> is a checked set of service.json files made from the project. Nobody has started those yet either.</li>
 <li>Only names, images and results are kept, never the values of environment variables.</li></ul></section></div>
 <noscript><p>The list needs JavaScript. The data is in <a href="/stacks/projects.json">projects.json</a>.</p></noscript>
-<footer><a href="https://github.com/flisk-sh/compose-index">Source (MIT)</a>. <a href="/stacks/projects.json">Data (JSON)</a>. <a href="https://flisk.si/privacy/">Privacy</a>. Is your project listed and you would rather it was not? <a href="https://github.com/flisk-sh/compose-index/issues">Open an issue</a>.</footer>
+<footer><a href="https://github.com/flisk-sh/compose-index">Source (MIT)</a>. <a href="/stacks/projects.json">Data (JSON)</a>. <a href="https://github.com/flisk-sh/flisk-service-definitions">Service definitions</a>. <a href="https://flisk.si/privacy/">Privacy</a>. Is your project listed and you would rather it was not? <a href="https://github.com/flisk-sh/compose-index/issues">Open an issue</a>.</footer>
 </div>
 </body></html>
