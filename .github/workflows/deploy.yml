@@ -14,8 +14,8 @@ jobs:
     with:
       url: https://flisk.sh
       checks: |
-        /compose/ 200 Compose Index
-        /compose/projects.json 200
+        /stacks/ 200 Flisk Stacks
+        /stacks/projects.json 200
       build: node scripts/page.mjs
       database: false
     secrets:

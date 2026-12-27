@@ -1,4 +1,4 @@
-// Builds dist/compose/index.html and dist/compose/projects.json from data/. No framework: the page is a template plus numbers worked out here.
+// Builds dist/stacks/index.html and dist/stacks/projects.json from data/. No framework: the page is a template plus numbers worked out here.
 import { cp, readFile, rm, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
@@ -41,7 +41,7 @@ const fill = {
   TOOLOPTIONS: tools.slice(0, 30).map(([k, v]) => `<option value="${esc(k)}">${esc(k)} (${v})</option>`).join(''),
   LANGOPTIONS: tally((r) => (r.lang ? [r.lang] : [])).slice(0, 20).map(([k, v]) => `<option value="${esc(k)}">${esc(k)} (${v})</option>`).join(''),
 };
-const template = await readFile(new URL('site/compose/index.html', root), 'utf8');
+const template = await readFile(new URL('site/stacks/index.html', root), 'utf8');
 const html = template.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in fill)) throw new Error(`no value for ${k}`); return fill[k]; });
 
 // Only what the page shows.
@@ -50,6 +50,6 @@ const out = rows.map(({ repo, about, stars, lang, pushed, grade, file, services,
     services: services.map((s) => ({ name: s.name, ...(s.tool ? { tool: s.tool } : {}), ...(s.build ? { build: 1 } : { image: s.image + (s.tag ? `:${s.tag}` : '') }) })) }));
 await rm(new URL('dist/', root), { recursive: true, force: true });
 await cp(new URL('site/', root), new URL('dist/', root), { recursive: true });
-await writeFile(new URL('dist/compose/index.html', root), html);
-await writeFile(new URL('dist/compose/projects.json', root), `[\n${out.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
-console.log(`dist/compose/index.html and ${out.length} repositories`, { tools: tools.slice(0, 5), pgOld, pgRepos });
+await writeFile(new URL('dist/stacks/index.html', root), html);
+await writeFile(new URL('dist/stacks/projects.json', root), `[\n${out.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
+console.log(`dist/stacks/index.html and ${out.length} repositories`, { tools: tools.slice(0, 5), pgOld, pgRepos });

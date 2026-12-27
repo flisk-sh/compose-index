@@ -1,4 +1,4 @@
-# Agents working in compose-index
+# Agents working in compose-index (Flisk Stacks)
 
 - `data/` is written by `daily.yml`. Do not edit it by hand, except `data/hidden.json`.
 - Never store environment values from a Compose file: they can hold passwords.
