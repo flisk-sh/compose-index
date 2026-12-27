@@ -20,7 +20,7 @@ $('more').addEventListener('click',()=>{shown+=50;draw()});
 $('ask').addEventListener('click',()=>{ask=!ask;$('ask').setAttribute('aria-pressed',ask);reset()});
 $('list').addEventListener('toggle',(e)=>{const d=e.target;if(d.open&&d.children.length<2)d.insertAdjacentHTML('beforeend',inside(rows.find((r)=>r.repo===d.dataset.r)))},true);
 $('list').addEventListener('click',async(e)=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}});
-fetch('/projects.json').then((r)=>{if(!r.ok)throw new Error(r.status);return r.json()}).then((j)=>{
+fetch('/stacks/projects.json').then((r)=>{if(!r.ok)throw new Error(r.status);return r.json()}).then((j)=>{
   rows=j.map((r)=>({...r,text:[r.repo,r.about,...r.services.flatMap((s)=>[s.name,s.image||'',s.tool||''])].join(' ').toLowerCase()}));
   const c=Object.keys(G).map((g)=>[g,rows.filter((r)=>r.grade===g).length]);
   $('meter').innerHTML=c.filter(([,v])=>v).map(([g,v])=>`<i class="${g}" style="flex:${v};background:var(--c)"></i>`).join('');

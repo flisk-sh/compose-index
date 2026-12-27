@@ -1,8 +1,8 @@
-# Compose Index
+# Flisk Stacks
 
 Public GitHub projects that run 3 to 20 services with Docker Compose: what they run, and what `flisk import` keeps or leaves out.
 
-Live at [compose.flisk.si](https://compose.flisk.si), updated every day.
+Live at [flisk.sh/stacks](https://flisk.sh/stacks/), updated every day.
 
 - `npm run collect` finds projects, runs the real `flisk-import` planner on each and updates `data/`. It needs the `gh` CLI signed in, and Docker Compose (no running Docker). A project is read again only after a push or a new importer version.
 - `npm run page` writes the site into `dist/`, from `site/` and `data/`.
