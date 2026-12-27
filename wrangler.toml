@@ -1,0 +1,9 @@
+# compose.flisk.si: static files only. No Worker code, database, timer or secret, so a visit costs no Worker request.
+name = "compose-index"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "compose.flisk.si", custom_domain = true }]
+
+[assets]
+directory = "./dist"

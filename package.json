@@ -1,0 +1,22 @@
+{
+  "name": "compose-index",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flisk-sh/compose-index.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "page": "node scripts/page.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "flisk-import": "0.19.1",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compose Index: what public Docker Compose projects run</title>
+<meta name="description" content="{{LISTED}} public GitHub projects that run 3 to 20 services with Docker Compose: what each one runs, and what flisk import keeps.">
+<link rel="canonical" href="https://compose.flisk.si/">
+<meta property="og:title" content="Compose Index"><meta property="og:type" content="website"><meta property="og:url" content="https://compose.flisk.si/">
+<meta property="og:description" content="What public Docker Compose projects run, checked every day.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<script src="https://flisk.si/assets/bar.js" data-product="Compose Index" data-accent="#5B8CFF" data-text="What public Docker Compose projects run." defer></script></head><body><div class="w">
+<header><div class="top"><b>Compose Index</b><span>Data from {{DATE}}</span></div>
+<h1>{{ALL}} of {{LISTED}} public Compose projects come into Flisk with every service</h1>
+<p class="sub">GitHub projects that run 3 to 20 services, {{SERVICES}} services in all. Each one went through the real flisk import, as a plan. No project was started.</p>
+<div class="meter" id="meter" role="img" aria-label="{{FULL}} with everything kept, {{ALL}} with every service, {{SOME}} with services missing, {{NONE}} not imported"></div>
+<ul class="keys" id="keys"></ul></header>
+<main>
+<div class="bar"><label for="q">Search<input id="q" type="search" placeholder="Name, service or image"></label>
+<label for="tool">Runs<select id="tool"><option value="">Anything</option>{{TOOLOPTIONS}}</select></label>
+<label for="grade">Import<select id="grade"><option value="">Any result</option><option value="full">Everything kept</option><option value="most">Some settings left out</option><option value="some">Services missing</option><option value="none">Not imported</option></select></label>
+<label for="lang">Language<select id="lang"><option value="">Any</option>{{LANGOPTIONS}}</select></label>
+<label for="sort">Order<select id="sort"><option value="stars">Most stars</option><option value="pushed">Last updated</option><option value="size">Most services</option></select></label></div>
+<div class="act"><button id="ask" aria-pressed="false">Easy to try</button><span id="n" aria-live="polite">Loading projects…</span></div>
+<div id="list"></div><button id="more" hidden>Show 50 more</button>
+</main>
+<div class="two"><section><h2>What they run</h2><p>Projects with at least one service of each kind.</p>{{TOOLS}}</section>
+<section><h2>{{PGOLDPCT}}% of projects that pin PostgreSQL use an unsupported version</h2><p>{{PGOLD}} of the {{PGREPOS}} projects that name a PostgreSQL version use 14 or older (red). PostgreSQL 14 stopped getting fixes in November 2026.</p>{{PG}}</section>
+<section><h2>What the import leaves out</h2><p>The most common gaps, by number of projects. This is the to-do list for flisk import.</p>{{LOSSES}}</section>
+<section class="how" style="margin-top:0;border:0;padding:0"><h2>How it is counted</h2><ul>
+<li>GitHub search by topic and by “docker compose” in the README, 200 stars or more, updated in the last 180 days. It is a sample of known projects, not all of GitHub.</li>
+<li>Only a Compose file in the main folder counts. Of {{SEEN}} projects checked, {{NOFILE}} have none there, {{SIZE}} have fewer than 3 or more than 20 services, and {{UNREAD}} could not be read.</li>
+<li>“Every service” means that flisk-import {{IMPORTER}} planned each one. It does not prove that the project starts.</li>
+<li>Only names, images and results are kept, never the values of environment variables.</li></ul></section></div>
+<noscript><p>The list needs JavaScript. The data is in <a href="/projects.json">projects.json</a>.</p></noscript>
+<footer><a href="https://github.com/flisk-sh/compose-index">Source (MIT)</a>. <a href="/projects.json">Data (JSON)</a>. <a href="https://flisk.si/privacy/">Privacy</a>. Is your project listed and you would rather it was not? <a href="https://github.com/flisk-sh/compose-index/issues">Open an issue</a>.</footer>
+</div>
+</body></html>

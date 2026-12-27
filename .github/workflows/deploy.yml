@@ -1,0 +1,23 @@
+# Puts dist/ live on every push to main and after each daily run. CLOUDFLARE_API_TOKEN is made by flisk-sh/secrets.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy-token-rotated]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@main
+    with:
+      url: https://compose.flisk.si
+      checks: |
+        / 200 Compose Index
+        /projects.json 200
+      build: node scripts/page.mjs
+      database: false
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

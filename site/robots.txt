@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://compose.flisk.si/sitemap.xml
