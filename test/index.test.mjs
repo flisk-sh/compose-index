@@ -43,11 +43,11 @@ test('no environment values are kept', () => {
 });
 
 test('the real importer runs on a small stack', async () => {
-  const text = 'services:\n  web:\n    build: .\n    ports: ["3000:3000"]\n    tty: true\n  db:\n    image: postgres:16\n  cache:\n    image: redis:7\n';
+  const text = 'services:\n  web:\n    build: .\n    ports: ["3000:3000"]\n    privileged: true\n  db:\n    image: postgres:16\n  cache:\n    image: redis:7\n';
   const r = await inspect('acme/shop', { file: 'compose.yaml', text });
   assert.equal(r.status, 'listed');
   assert.equal(r.imported, 3);
   assert.equal(r.grade, 'most');
-  assert.deepEqual(r.losses, { 'Setting not kept: tty': 1 });
+  assert.deepEqual(r.losses, { 'Setting not kept: privileged': 1 });
   assert.equal((await inspect('acme/one', { file: 'compose.yaml', text: 'services:\n  a:\n    image: x\n' })).status, 'size');
 });
