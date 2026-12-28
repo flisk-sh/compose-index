@@ -1,10 +1,11 @@
 // Builds dist/stacks/index.html and dist/stacks/projects.json from data/. No framework: the page is a template plus numbers worked out here.
 import { cp, readFile, rm, writeFile } from 'node:fs/promises';
+import { shownProjects } from '../lib/gate.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = async (p) => JSON.parse(await readFile(new URL(p, root), 'utf8'));
 const hidden = new Set(await read('data/hidden.json')); // projects whose owner asked not to be listed
-const rows = (await read('data/index.json')).filter((r) => !hidden.has(r.repo));
+const rows = await shownProjects((await read('data/index.json')).filter((r) => !hidden.has(r.repo)));
 const history = await read('data/history.json');
 const day = history.at(-1);
 const defined = new Map(Object.entries(await read('data/definitions.json')).map(([repo, path]) => [repo.toLowerCase(), path]));
