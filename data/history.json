@@ -2,5 +2,6 @@
 {"day":"2026-12-27","importer":"0.19.1","found":6119,"seen":6129,"noRootFile":4460,"otherSize":886,"unreadable":11,"listed":772,"full":182,"most":581,"some":7,"none":2,"errors":0,"failedSearches":0},
 {"day":"2026-12-28","importer":"0.21.0","found":6132,"seen":6179,"noRootFile":4491,"otherSize":904,"unreadable":10,"listed":774,"full":349,"most":419,"some":5,"none":1,"errors":0,"failedSearches":0},
 {"day":"2026-12-29","importer":"0.21.0","found":6144,"seen":6227,"noRootFile":4527,"otherSize":912,"unreadable":10,"listed":778,"full":352,"most":420,"some":5,"none":1,"errors":0,"failedSearches":0},
-{"day":"2026-12-30","importer":"0.21.0","found":6135,"seen":6270,"noRootFile":4551,"otherSize":921,"unreadable":10,"listed":787,"full":354,"most":427,"some":5,"none":1,"errors":0,"failedSearches":0}
+{"day":"2026-12-30","importer":"0.21.0","found":6135,"seen":6270,"noRootFile":4551,"otherSize":921,"unreadable":10,"listed":787,"full":354,"most":427,"some":5,"none":1,"errors":0,"failedSearches":0},
+{"day":"2026-12-31","importer":"0.21.0","found":6141,"seen":6302,"noRootFile":4570,"otherSize":929,"unreadable":10,"listed":792,"full":356,"most":430,"some":5,"none":1,"errors":0,"failedSearches":0}
 ]
